@@ -3,7 +3,7 @@ on:
   push:
     branches: [ main ]
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/10 * * * *'
 
 jobs:
   afk:
@@ -25,11 +25,12 @@ jobs:
           host: 'AZELEGENDS.aternos.me',
           port: 35277,
           username: 'AZE_Bot_AFK',
-          version: false
+          version: '1.21'
         });
         bot.on('login', () => {
           console.log('Bot serverə girdi!');
-          setTimeout(() => { bot.quit(); process.exit(0); }, 600000);
+          setTimeout(() => { bot.quit(); process.exit(0); }, 300000);
         });
-        bot.on('error', (err) => console.log('Xəta:', err.message));
+        bot.on('error', (err) => console.log('Xeta:', err.message));
+        bot.on('kicked', (reason) => console.log('Bot atıldı:', reason));
         "
